@@ -1,0 +1,69 @@
+/* style.css - minimal responsive styling */
+body {
+  margin: 0; padding: 0; min-height: 100vh;
+  font-family: 'Times New Roman', Times, serif;
+  background: #0b47a1; color: white;
+  display: flex; justify-content: center;
+  align-items: center; flex-direction: column;
+}
+.container {
+  background: #0b47a1; border-radius: 15px; padding: 20px;
+  width: 100%; max-width: 600px; min-height: 67vh;
+  display: flex; flex-direction: column;
+  justify-content: space-between; box-sizing: border-box;
+}
+.page { display: none; flex-grow: 1; text-align: center; }
+.active { display: block; }
+form,.summary-form { display: flex; flex-direction: column; gap: 10px; }
+input,select,button {
+  padding: 10px; border: 2px solid black; border-radius: 4px;
+  font-size: 1.1em;
+}
+button {
+  background: white; color: #0b47a1; font-weight: bold;
+  cursor: pointer; transition: .2s;
+}
+button:hover { background: gold; transform: scale(1.02); }
+.column-labels,.bingo-board {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  margin: 10px 0; gap: 5px; border-radius: 10px; padding: 5px;
+  background: transparent;
+}
+.column-labels div,.bingo-board div {
+  background: white; color: black; text-align: center;
+  padding: 10px; font-weight: bold;
+  border: 2px solid black; border-radius: 5px;
+  font-size: 1.2em; user-select: none;
+}
+.bingo-board div.active,.bingo-board div.free { background: #d32f2f; color: white; }
+.bingo-board div.free { font-size: 1.4em; }
+.bingo-board div.win { background: #2e7d32; color: white; }
+.controls,.controls-summary {
+  display: flex; gap: 10px; margin: 10px 0;
+  justify-content: center; flex-wrap: wrap;
+}
+.controls button,.controls-summary button {
+  flex: 1 1 30%; min-width: 100px; font-size: 1em;
+}
+#calledNumber {
+  margin-top: 15px; text-align: center;
+  font-size: 1.2em; font-weight: bold;
+  background: yellow; color: black; border-radius: 10px;
+  width: 100%; height: 45px; line-height: 40px;
+  border: 2px solid black;
+}
+.summary-form {
+  border: 2px solid white; border-radius: 10px; padding: 10px; background: transparent;
+}
+.summary-form label { color: white; font-weight: bold; }
+.summary-form input { background: white; color: black; }
+.history { margin-top: 10px; display:flex; gap:5px; flex-wrap:wrap; justify-content:center; }
+.history .num { padding:6px 8px; border-radius:4px; background: white; color:black; font-weight:bold; border:1px solid #000; }
+@media(max-width:600px){
+  body{padding:10px;}
+  .container{padding:15px;}
+  form input,form select,form button{font-size:1em;padding:8px;}
+  .bingo-board div{font-size:1em;}
+  .controls button{font-size:1em;min-width:80px;}
+  .bingo-board{gap:3px;}
+}
